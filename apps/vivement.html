@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vivement · Portfolio</title>
+<meta name="description" content="Les dates qui comptent, en widgets">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css?v=5">
+</head>
+<body>
+<header>
+  <a class="logo" href="../index.html">Portfolio</a>
+  <div class="status mono"><span class="dot"></span>Disponible · 2026</div>
+  <nav>
+    <a href="../index.html" class="active">Projets</a>
+    <a href="../index.html#sur-moi">Sur moi</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+</header>
+<main class="page" style="--accent:#7A2FB5">
+  <a class="crumb mono" href="../index.html">← Projets</a>
+  <div class="hero-app">
+    <div>
+      <span class="mono" style="color:#7A2FB5">Utilitaires · Widgets · 2026</span>
+      <h1 class="giant">Vivement</h1>
+      <p class="tagline">Les dates qui comptent, en widgets</p>
+      <div class="hero-cta">
+        <a class="store" href="https://apps.apple.com/fr/app/id6818991123" target="_blank" rel="noopener">Voir sur l'App Store</a>
+        <a class="store" href="https://vivement.studiopaprika.fr" target="_blank" rel="noopener">Voir le site</a>
+      </div>
+    </div>
+    <div class="phone">
+  <div class="screen"><img class="shot" src="../img/vivement_ecran.png" alt="Écran d'accueil de Vivement"></div>
+</div>
+  </div>
+  <div class="meta">
+    <div><span>Plateforme</span><b>iPhone · iPad · Mac · Apple Watch</b></div>
+    <div><span>Rôle</span><b>Design & développement</b></div>
+    <div><span>Année</span><b>2026</b></div>
+    <div><span>Statut</span><b>Sur l'App Store</b></div>
+  </div>
+  <span class="mono sec-title">L'app</span>
+  <p class="desc">Vivement répond à une question simple : « c'est quand, déjà ? ». L'app rassemble 20 modules de dates du quotidien français — jours fériés et ponts, vacances scolaires, poubelles, paie, congés, lune, soldes… — et propose un Atelier pour composer son widget : choix des modules, taille, 3 styles et 8 couleurs d'accent. On le pose ensuite sur iPhone, iPad, Mac et Apple Watch. Aucune donnée collectée : pas de compte, pas de pub, synchronisation par iCloud privé. Gratuit, avec un achat unique Vivement Premium à 2,99 €.</p>
+  <span class="mono sec-title">Ce qu'elle fait</span>
+  <ul class="feat"><li>20 modules de dates du quotidien français</li><li>Jours fériés et ponts, vacances scolaires, poubelles, paie, congés, lune, soldes…</li><li>Atelier : composez votre widget (modules, taille, 3 styles, 8 couleurs d'accent)</li><li>Widgets sur iPhone, iPad, Mac et Apple Watch</li><li>Aucune donnée collectée : pas de compte, pas de pub, iCloud privé</li><li>Gratuit, achat unique Premium à 2,99 €</li></ul>
+  <span class="mono sec-title">Outils utilisés</span>
+  <div class="stack"><span>SwiftUI natif</span><span>WidgetKit</span><span>CloudKit</span></div>
+  <span class="mono sec-title">Captures</span>
+  <div class="gallery"><div class="shot"><img src="../img/vivement-iphone-01.png" alt="Capture Vivement" loading="lazy"></div><div class="shot"><img src="../img/vivement-iphone-02.png" alt="Capture Vivement" loading="lazy"></div><div class="shot"><img src="../img/vivement-iphone-03.png" alt="Capture Vivement" loading="lazy"></div><div class="shot"><img src="../img/vivement-iphone-04.png" alt="Capture Vivement" loading="lazy"></div></div>
+  <div class="pagenav">
+    <a href="reliq.html">← Reliq</a>
+    <a href="hypetogo.html">HypeToGo →</a>
+  </div>
+</main>
+<footer class="sitefooter">
+  <span>© 2026 Tom Soghomonian · Studio Paprika</span>
+  <nav>
+    <a href="../mentions-legales.html">Mentions légales</a>
+    <a href="../confidentialite.html">Confidentialité</a>
+  </nav>
+</footer>
+
+<style>
+  .gallery .shot img { cursor: pointer; }
+  .lb {
+    position: fixed; inset: 0; z-index: 1000;
+    background: rgba(0, 0, 0, .85);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .lb[hidden] { display: none; }
+  .lb img { max-width: 90vw; max-height: 90vh; object-fit: contain; }
+  .lb button {
+    position: absolute; border: 0; background: none; color: #fff;
+    font-size: 2rem; line-height: 1; cursor: pointer; padding: .5rem .9rem;
+    opacity: .7; transition: opacity .15s;
+  }
+  .lb button:hover { opacity: 1; }
+  .lb .lb-close { top: .5rem; right: .5rem; }
+  .lb .lb-prev { left: .5rem; top: 50%; transform: translateY(-50%); }
+  .lb .lb-next { right: .5rem; top: 50%; transform: translateY(-50%); }
+</style>
+<div class="lb" id="lb" hidden>
+  <img alt="">
+  <button class="lb-close" aria-label="Fermer">✕</button>
+  <button class="lb-prev" aria-label="Capture précédente">‹</button>
+  <button class="lb-next" aria-label="Capture suivante">›</button>
+</div>
+<script>
+(function () {
+  var shots = Array.prototype.slice.call(document.querySelectorAll('.gallery .shot img'));
+  if (!shots.length) return;
+  var lb = document.getElementById('lb');
+  var lbImg = lb.querySelector('img');
+  var idx = 0;
+
+  function show(i) {
+    idx = (i + shots.length) % shots.length;
+    lbImg.src = shots[idx].src;
+    lbImg.alt = shots[idx].alt;
+    lb.hidden = false;
+  }
+  function close() { lb.hidden = true; }
+
+  shots.forEach(function (img, i) {
+    img.addEventListener('click', function () { show(i); });
+  });
+  lb.addEventListener('click', close);
+  lb.querySelector('.lb-prev').addEventListener('click', function (e) {
+    e.stopPropagation(); show(idx - 1);
+  });
+  lb.querySelector('.lb-next').addEventListener('click', function (e) {
+    e.stopPropagation(); show(idx + 1);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft') show(idx - 1);
+    else if (e.key === 'ArrowRight') show(idx + 1);
+  });
+})();
+</script>
+</body>
+</html>

@@ -20,6 +20,34 @@ CSS_VERSION = "5"
 
 APPS = [
     {
+        "slug": "vivement",
+        "name": "Vivement",
+        "tagline": "Les dates qui comptent, en widgets",
+        "accent": "#7A2FB5",
+        "category": "Utilitaires · Widgets · 2026",
+        "year": "2026",
+        "platform": "iPhone · iPad · Mac · Apple Watch",
+        "ecran": "img/vivement_ecran.png",
+        "desc": "Vivement répond à une question simple : « c'est quand, déjà ? ». L'app rassemble 20 modules de dates du quotidien français — jours fériés et ponts, vacances scolaires, poubelles, paie, congés, lune, soldes… — et propose un Atelier pour composer son widget : choix des modules, taille, 3 styles et 8 couleurs d'accent. On le pose ensuite sur iPhone, iPad, Mac et Apple Watch. Aucune donnée collectée : pas de compte, pas de pub, synchronisation par iCloud privé. Gratuit, avec un achat unique Vivement Premium à 2,99 €.",
+        "features": [
+            "20 modules de dates du quotidien français",
+            "Jours fériés et ponts, vacances scolaires, poubelles, paie, congés, lune, soldes…",
+            "Atelier : composez votre widget (modules, taille, 3 styles, 8 couleurs d'accent)",
+            "Widgets sur iPhone, iPad, Mac et Apple Watch",
+            "Aucune donnée collectée : pas de compte, pas de pub, iCloud privé",
+            "Gratuit, achat unique Premium à 2,99 €",
+        ],
+        "stack": ["SwiftUI natif", "WidgetKit", "CloudKit"],
+        "gallery": [
+            "img/vivement-iphone-01.png",
+            "img/vivement-iphone-02.png",
+            "img/vivement-iphone-03.png",
+            "img/vivement-iphone-04.png",
+        ],
+        "store_id": "id6818991123",
+        "website": "https://vivement.studiopaprika.fr",
+    },
+    {
         "slug": "hypetogo",
         "name": "HypeToGo",
         "tagline": "Tous les événements de Paris",
@@ -561,6 +589,7 @@ def build_confidentialite():
 
 def build_app(i):
     app = APPS[i]
+    platform_label = app.get("platform", "iOS")
     prev_app = APPS[(i - 1) % len(APPS)]
     next_app = APPS[(i + 1) % len(APPS)]
     feat = "".join(f"<li>{f}</li>" for f in app["features"])
@@ -600,7 +629,7 @@ def build_app(i):
 {phone(app, "    ", root="../")}
   </div>
   <div class="meta">
-    <div><span>Plateforme</span><b>iOS</b></div>
+    <div><span>Plateforme</span><b>{platform_label}</b></div>
     <div><span>Rôle</span><b>Design & développement</b></div>
     <div><span>Année</span><b>{app["year"]}</b></div>
     <div><span>Statut</span><b>{statut}</b></div>
